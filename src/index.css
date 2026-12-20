@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  body { @apply bg-bg text-ink; }
+  :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-primary text-white hover:bg-primary/90; }
+  .btn-secondary { @apply btn bg-white text-ink border border-line hover:bg-bg; }
+  .btn-danger { @apply btn bg-danger text-white hover:bg-danger/90; }
+  .btn-ghost { @apply btn bg-transparent text-ink hover:bg-bg; }
+  .input { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-primary; }
+  .label { @apply block text-xs font-medium text-muted mb-1.5; }
+  .card { @apply rounded-xl bg-surface border border-line shadow-sm; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .skeleton { @apply animate-pulse rounded-md bg-line/60; }
+}
+
+/* Tiptap prose */
+.tiptap p { @apply my-2; }
+.tiptap ul { @apply list-disc pl-6 my-2; }
+.tiptap ol { @apply list-decimal pl-6 my-2; }
+.tiptap a { @apply text-primary underline; }
+.tiptap h1 { @apply text-xl font-bold my-3; }
+.tiptap h2 { @apply text-lg font-semibold my-2; }
