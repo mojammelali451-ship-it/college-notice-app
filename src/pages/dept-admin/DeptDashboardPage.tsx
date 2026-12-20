@@ -28,7 +28,7 @@ export function DeptDashboardPage() {
       let q = supabase
         .from('notices_with_stats')
         .select('*')
-        .eq('department_id', profile!.department_id)
+        .eq('department_id', profile!.department_id!)
         .order('created_at', { ascending: false })
       if (tab !== 'all') q = q.eq('status', tab)
       const { data } = await q

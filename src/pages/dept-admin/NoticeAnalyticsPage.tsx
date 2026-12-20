@@ -18,7 +18,7 @@ export function NoticeAnalyticsPage() {
     queryKey: ['target-count', id],
     enabled: !!id,
     queryFn: async () => {
-      const { data } = await supabase.rpc('notice_target_audience_count', { p_notice_id: id })
+      const { data } = await supabase.rpc('notice_target_audience_count', { p_notice_id: id! })
       return (data ?? 0) as number
     },
   })
@@ -30,7 +30,7 @@ export function NoticeAnalyticsPage() {
       const { data } = await supabase
         .from('notice_reads')
         .select('read_at, profiles:user_id(full_name, year, department_id)')
-        .eq('notice_id', id)
+        .eq('notice_id', id!)
       return data ?? []
     },
   })
@@ -42,7 +42,7 @@ export function NoticeAnalyticsPage() {
       const { data } = await supabase
         .from('acknowledgments')
         .select('acknowledged_at, profiles:user_id(full_name, year)')
-        .eq('notice_id', id)
+        .eq('notice_id', id!)
       return data ?? []
     },
   })

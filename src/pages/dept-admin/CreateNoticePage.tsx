@@ -10,6 +10,7 @@ import { Select } from '@/components/ui/Select'
 import { Button } from '@/components/ui/Button'
 import { TiptapEditor } from '@/components/shared/TiptapEditor'
 import { FileUpload } from '@/components/shared/FileUpload'
+import type { Database } from '@/types/database'
 import { supabase, ATTACHMENT_BUCKET } from '@/lib/supabase'
 import { useAuthStore } from '@/store/authStore'
 import type { Category, Department } from '@/types'
@@ -127,7 +128,7 @@ export function CreateNoticePage({ superAdmin }: Props) {
     // Targets — replace any existing
     if (noticeId) {
       await supabase.from('notice_targets').delete().eq('notice_id', noticeId)
-      const targets: Record<string, unknown>[] = []
+      const targets: Database['public']['Tables']['notice_targets']['Insert'][] = []
       if (values.target_type === 'all')
         targets.push({ notice_id: noticeId, target_type: 'all' })
       if (values.target_type === 'faculty')
@@ -147,7 +148,7 @@ export function CreateNoticePage({ superAdmin }: Props) {
             notice_id: noticeId,
             target_type: 'year',
             department_id: profile.department_id,
-            year: y,
+            year: y as 1 | 2 | 3 | 4,
           })
       if (targets.length) await supabase.from('notice_targets').insert(targets)
     }

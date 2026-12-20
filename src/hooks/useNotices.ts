@@ -9,7 +9,7 @@ export function useStudentFeed(userId: string | undefined, limit = 20) {
     enabled: !!userId,
     queryFn: async () => {
       const { data, error } = await supabase.rpc('get_student_feed', {
-        p_user_id: userId,
+        p_user_id: userId!,
         p_limit: limit,
         p_offset: 0,
       })
@@ -27,7 +27,7 @@ export function useNotice(id: string | undefined) {
       const { data, error } = await supabase
         .from('notices_with_stats')
         .select('*')
-        .eq('id', id)
+        .eq('id', id!)
         .single()
       if (error) throw error
       return data as NoticeWithStats
@@ -43,7 +43,7 @@ export function useAttachments(noticeId: string | undefined) {
       const { data, error } = await supabase
         .from('notice_attachments')
         .select('*')
-        .eq('notice_id', noticeId)
+        .eq('notice_id', noticeId!)
       if (error) throw error
       return data ?? []
     },
